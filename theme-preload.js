@@ -1,0 +1,1 @@
+(function(){try{var t=localStorage.getItem('appTheme')||'light';if(t==='dark')document.documentElement.classList.add('preload-dark');else if(t==='ocean')document.documentElement.classList.add('preload-ocean')}catch(e){}})();
