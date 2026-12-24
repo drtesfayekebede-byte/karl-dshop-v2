@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fsnbpjgtvwrknjtsicie.supabase.co; connect-src 'self' https://fsnbpjgtvwrknjtsicie.supabase.co wss://fsnbpjgtvwrknjtsicie.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>KARL D-SHOP</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d9488">
+<script src="theme-preload.js"></script>
+<link rel="preconnect" href="https://fsnbpjgtvwrknjtsicie.supabase.co" crossorigin>
+<script src="supabase.min.js"></script>
+<style>
+:root{--bg-body:#e2e8f0;--bg-card:#ffffff;--text-main:#0f172a;--text-muted:#475569;--border-color:#cbd5e1;--header-bg:linear-gradient(135deg,#0d9488,#2563eb);--input-bg:#f8fafc}
+body.dark-mode{--bg-body:#0f172a;--bg-card:#1e293b;--text-main:#f8fafc;--text-muted:#94a3b8;--border-color:#334155;--header-bg:linear-gradient(135deg,#0f172a,#1e293b);--input-bg:#0f172a}
+body.ocean-mode{--bg-body:#ccfbf1;--bg-card:#ffffff;--text-main:#134e4a;--text-muted:#0f766e;--border-color:#5eead4;--header-bg:linear-gradient(135deg,#0d9488,#0284c7);--input-bg:#f0fdfa}
+html{background-color:#173F45}
+html.preload-dark, html.preload-dark body{background-color:#173F45}
+html.preload-ocean, html.preload-ocean body{background-color:#173F45}
+body{background:var(--bg-body);min-height:100vh;color:var(--text-main);padding-bottom:calc(20px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;transition:background-color .3s,color .3s;font-weight:600}
+#authScreen{background:var(--header-bg)!important;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;transition:background .3s}
+#authScreen .card{background:var(--bg-card);border:1px solid var(--border-color);box-shadow:0 25px 50px -12px rgba(0,0,0,.5);border-radius:20px;width:100%;max-width:420px;color:var(--text-main)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Roboto,sans-serif}
+.hidden{display:none!important}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.justify-between{justify-content:space-between}
+.items-center{align-items:center}
+.gap-2{gap:8px}
+.gap-4{gap:16px}
+.mt-2{margin-top:8px}
+.mt-4{margin-top:16px}
+.mt-8{margin-top:32px}
+.mb-2{margin-bottom:8px}
+.mb-4{margin-bottom:16px}
+.p-4{padding:16px}
+.text-center{text-align:center}
+.text-sm{font-size:14px}
+.text-xs{font-size:12px}
+.text-lg{font-size:18px}
+.text-xl{font-size:20px}
+.font-bold{font-weight:700}
+.w-full{width:100%}
+.text-slate-400{color:#64748b}
+.text-slate-500{color:#64748b}
+.text-slate-800{color:#1e293b}
+.text-teal-600{color:#0d9488}
+.text-gray-500{color:#6b7280}
+.rounded{border-radius:4px}
+.rounded-lg{border-radius:12px}
+.rounded-full{border-radius:9999px}
+.uppercase{text-transform:uppercase}
+.border-b{border-bottom:1px solid var(--border-color)}
+.border-t{border-top:1px solid var(--border-color)}
+.text-right{text-align:right}
+.text-left{text-align:left}
+.cursor-pointer{cursor:pointer}
+.max-h-40{max-height:10rem}
+.overflow-y-auto{overflow-y:auto}
+.card{background:var(--bg-card);border-radius:16px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.05);margin-bottom:16px;border:1px solid var(--border-color);color:var(--text-main)}
+.input-field{width:100%;padding:14px;border:2px solid var(--border-color);border-radius:12px;font-size:16px;background:var(--input-bg);outline:none;margin-bottom:12px;font-weight:700;color:var(--text-main);transition:border .2s}
+.input-field:focus{border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.2)}
+.input-field:disabled{opacity:.6;cursor:not-allowed}
+textarea.input-field{min-height:60px;resize:vertical}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;transition:transform .1s;text-align:center;text-transform:uppercase;letter-spacing:.5px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.8;cursor:not-allowed;transform:none}
+.btn-primary{background:#0d9488;color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.btn-success{background:#059669;color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.3)}
+.btn-danger{background:#dc2626;color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.btn-warning{background:#d97706;color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.3)}
+.btn-outline{background:transparent;border:2px solid var(--border-color);color:var(--text-main)}
+.btn-sm{padding:6px 12px;font-size:12px;width:auto}
+.header{display:flex;flex-direction:column;padding:12px 20px;background:var(--header-bg);box-shadow:0 4px 15px rgba(0,0,0,.15);position:sticky;top:0;z-index:100;border-bottom:3px solid #0f172a;gap:10px;transition:background .3s;padding-top:max(12px, env(safe-area-inset-top))}
+.header-top{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;width:100%}
+.header-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;width:100%}
+.header-text{font-weight:900;text-shadow:1px 1px 2px rgba(0,0,0,.3);color:#fff}
+.header-top h1{font-size:20px;display:flex;align-items:center;gap:8px}
+.logo-img{width:32px;height:32px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
+#headerAppName{overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+#userNameDisplay{font-size:15px}
+.date-text{font-size:18px;color:#fff;font-weight:800;letter-spacing:0;white-space:nowrap}
+#liveDot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.6)}
+#liveDot.offline{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,.6)}
+.btn-alert{background:transparent;color:#fff;font-size:24px;border:none;cursor:pointer;position:relative;padding:0}
+.btn-install{background:#059669;color:#fff;font-size:11px;padding:6px 12px;border-radius:20px;font-weight:bold;border:none;cursor:pointer}
+.menu-icon{font-size:24px;color:#fff;cursor:pointer;margin-right:8px}
+.badge{position:absolute;top:-5px;right:-8px;background:#dc2626;color:#fff;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:10px;border:2px solid #fff;min-width:18px;text-align:center;line-height:1}
+.stat-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:12px;margin-bottom:20px;width:100%}
+.stat-card{padding:0;border-radius:16px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);position:relative;overflow:hidden;display:flex;flex-direction:row;border:2px solid transparent}
+.stat-card .stat-half{flex:1;min-width:0;padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:filter .15s;overflow:hidden}
+.stat-card .stat-half:hover{filter:brightness(1.08)}
+.stat-card .stat-half:active{filter:brightness(0.92)}
+.stat-card .stat-half + .stat-half{border-left:2px solid rgba(255,255,255,.35)}
+.stat-title{font-size:10px;font-weight:800;opacity:.95;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;}
+.stat-value{font-size:16px;font-weight:900;line-height:1.1;display:block;}
+.stat-value .val-num{white-space:nowrap;}
+.stat-value .val-cur{display:block;font-size:12px;font-weight:700;opacity:0.9;margin-top:2px;}
+.stat-value.shrink-md .val-num{font-size:13px;}
+.stat-value.shrink-sm .val-num{font-size:11px;}
+.stat-card .stat-half.revenue { background: #a7f3d0; color: #065f46; }
+.stat-card .stat-half.profit { background: #bfdbfe; color: #1e40af; }
+.stat-card .stat-half.rx-today { background: #f5d0fe; color: #86198f; }
+.stat-card .stat-half.rx-pending { background: #fed7aa; color: #9a3412; }
+.stat-card .stat-half.unsold-retail { background: #fecaca; color: #991b1b; }
+.stat-card .stat-half.unsold-cost { background: #ddd6fe; color: #4c1d95; }
+.stat-card .stat-half.stock { background: #d1d5db; color: #111827; }
+.stat-card .stat-half.expiry { background: #99f6e4; color: #115e59; }
+.stat-card .stat-half.stock.active { background: linear-gradient(135deg, #1f2937, #374151); color: #fff; }
+.stat-card .stat-half.expiry.active { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; }
+.form-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:768px){.form-grid{grid-template-columns:1fr 1fr}}
+.patient-card{border-top:6px solid #4f46e5}
+.patient-card h3{color:#4f46e5;margin-bottom:12px;font-size:16px;text-transform:uppercase;font-weight:900}
+.medication-card{border-top:6px solid #0d9488}
+.medication-card h3{color:#0d9488;margin-bottom:12px;font-size:16px;text-transform:uppercase;font-weight:900}
+.autocomplete-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--bg-card);border:2px solid var(--border-color);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.2);max-height:200px;overflow-y:auto;z-index:50;margin-top:4px}
+.dropdown-item{padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);font-weight:700}
+.dropdown-item:hover{background:var(--input-bg)}
+.action-menu-btn{background:var(--input-bg);border:1px solid var(--border-color);border-radius:8px;padding:8px 12px;font-size:18px;font-weight:900;cursor:pointer;color:var(--text-main);line-height:1}
+.action-menu{position:fixed;background:var(--bg-card);border:2px solid var(--border-color);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:2500;min-width:180px;overflow:hidden}
+.action-menu-item{padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--text-main);border-bottom:1px solid var(--border-color)}
+.action-menu-item.danger{color:#dc2626}
+.action-menu-item.disabled{opacity:.4;pointer-events:none}
+.count-banner{padding:10px 14px;border-radius:10px;font-size:13px;font-weight:800;margin-bottom:10px;background:var(--input-bg);border:1px solid var(--border-color);display:flex;gap:6px;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.count-banner::-webkit-scrollbar{display:none}
+.count-chip{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800}
+.count-chip.out{background:#fee2e2;color:#991b1b}
+.count-chip.low{background:#fef3c7;color:#92400e}
+.count-chip.near{background:#ecfccb;color:#3f6212}
+.count-chip.safe{background:#d1fae5;color:#065f46}
+.count-chip.expired{background:#fee2e2;color:#991b1b}
+.count-chip.very-near{background:#ffedd5;color:#9a3412}
+.count-chip.exp-near{background:#fef9c3;color:#854d0e}
+.inventory-search-wrap{position:relative;margin-bottom:10px}
+.inventory-search-wrap .search-bar{margin-bottom:0;padding-right:40px}
+.inventory-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:var(--text-muted);padding:4px 8px;line-height:1;display:none}
+.inventory-search-clear.visible{display:block}
+.queue-card{background:var(--bg-card);border-radius:16px;padding:16px;margin-bottom:16px;border-left:6px solid #d97706;box-shadow:0 4px 12px rgba(0,0,0,.1);border-top:1px solid var(--border-color);border-right:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+.queue-card.aging{border-left-color:#f59e0b}
+.queue-card.stale{border-left-color:#dc2626;background:linear-gradient(to right,rgba(220,38,38,.04),transparent)}
+.queue-title{font-weight:900;color:var(--text-main);font-size:22px;text-transform:uppercase}
+.queue-meta{font-size:14px;color:var(--text-muted);font-weight:600;margin-top:4px}
+.queue-item-row{display:flex;justify-content:space-between;align-items:stretch;margin-bottom:8px;border-radius:8px;overflow:hidden;border:1px solid var(--border-color)}
+.queue-item-left{flex:1;padding:10px;background:#f0fdfa;border-right:1px solid var(--border-color);font-size:13px;color:var(--text-main);line-height:1.4}
+.queue-item-right{min-width:85px;padding:10px;background:#fffbeb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qi-drug{font-weight:900;color:#0f172a;font-size:15px}
+.qi-route{font-weight:900;color:#2563eb;text-transform:uppercase}
+.qi-dose{font-weight:800;color:#059669}
+.qi-freq{font-weight:700;color:#475569;font-size:12px;font-style:italic}
+.qi-dispense-label{font-size:10px;font-weight:800;color:#b45309;text-transform:uppercase;margin-bottom:2px}
+.qi-dispense-value{font-size:18px;font-weight:900;color:#dc2626}
+body.dark-mode .queue-item-left{background:rgba(13,148,136,.15)}
+body.dark-mode .queue-item-right{background:rgba(217,119,6,.15)}
+body.dark-mode .qi-drug{color:#f8fafc}
+.queue-total{font-size:18px;font-weight:900;color:#059669;text-align:right;margin-top:10px}
+.stale-tag{display:inline-block;font-size:11px;font-weight:800;color:#b45309;background:#fef3c7;padding:2px 8px;border-radius:6px;margin-left:8px;border:1px solid #f59e0b}
+.stale-tag.red{color:#991b1b;background:#fee2e2;border-color:#dc2626}
+.table-container{overflow-x:auto;background:var(--bg-card);border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid var(--border-color)}
+table{width:100%;border-collapse:collapse;text-align:left;font-weight:700;letter-spacing:0.2px}
+th{background:var(--input-bg);padding:14px 16px;font-size:13px;color:var(--text-muted);text-transform:uppercase;border-bottom:2px solid var(--border-color);font-weight:800}
+td{padding:14px 16px;border-bottom:1px solid var(--border-color);font-size:14px;font-weight:700;color:var(--text-main)}
+tr.row-blocked{opacity:.5}
+tr.row-blocked td{color:var(--text-muted)}
+.row-blocked .toggle-switch{background:#cbd5e1!important;border:1px solid #94a3b8}
+.status-ok{color:#047857;background:#d1fae5;padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid #10b981}
+.status-low{color:#b45309;background:#fef3c7;padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid #f59e0b}
+.status-rej{color:#b91c1c;background:#fee2e2;padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid #ef4444}
+.status-near{color:#3f6212;background:#ecfccb;padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid #84cc16}
+.status-vnear{color:#9a3412;background:#ffedd5;padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid #f97316}
+tr.row-out td{background-color:rgba(220,38,38,.15)!important}
+tr.row-low td{background-color:rgba(217,119,6,.15)!important}
+tr.row-near td{background-color:rgba(132,204,22,.15)!important}
+tr.row-expired td{background-color:rgba(220,38,38,.15)!important}
+tr.row-vnear td{background-color:rgba(249,115,22,.15)!important}
+tr.row-expnear td{background-color:rgba(234,179,8,.15)!important}
+body.dark-mode tr.row-out td{background-color:rgba(220,38,38,.3)!important}
+body.dark-mode tr.row-low td{background-color:rgba(217,119,6,.3)!important}
+body.dark-mode tr.row-near td{background-color:rgba(132,204,22,.3)!important}
+body.dark-mode tr.row-expired td{background-color:rgba(220,38,38,.3)!important}
+body.dark-mode tr.row-vnear td{background-color:rgba(249,115,22,.3)!important}
+body.dark-mode tr.row-expnear td{background-color:rgba(234,179,8,.3)!important}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.88);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:var(--bg-card);border-radius:20px;padding:24px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;color:var(--text-main);border:1px solid var(--border-color)}
+.admin-modal-content{background:linear-gradient(135deg,#0d9488 0%,#4f46e5 100%);border:2px solid #fff;box-shadow:0 25px 60px rgba(13,148,136,.4)}
+.admin-modal-content h2{color:#fff!important;text-shadow:1px 1px 3px rgba(0,0,0,.4)}
+.admin-modal-content .admin-section-title{color:#a7f3d0;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;margin-top:14px}
+.admin-modal-content .admin-card{background:rgba(255,255,255,.95);border:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.admin-modal-content .admin-card .font-bold{color:#0f172a}
+.admin-modal-content .admin-card .text-xs{color:#475569!important}
+.admin-modal-content .search-bar{background:rgba(255,255,255,.95);border:none;color:#0f172a}
+.audit-modal-content{background:linear-gradient(160deg,#1e3a8a 0%,#0d9488 55%,#059669 100%);border:2px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(5,150,105,.5)}
+.audit-modal-content h2{color:#fff;font-size:26px;font-weight:900;letter-spacing:1px;text-shadow:2px 2px 6px rgba(0,0,0,.5)}
+.audit-period-label{color:#a7f3d0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+.audit-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.audit-stat-card{background:rgba(255,255,255,.95);border-radius:16px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.2);border:2px solid rgba(255,255,255,.4)}
+.audit-stat-card.revenue{background:linear-gradient(135deg,#d1fae5,#fff)}
+.audit-stat-card.cost{background:linear-gradient(135deg,#ffedd5,#fff)}
+.audit-stat-card.profit{background:linear-gradient(135deg,#dbeafe,#fff)}
+.audit-stat-card.count{background:linear-gradient(135deg,#fef3c7,#fff)}
+.audit-stat-label{font-size:11px;font-weight:900;text-transform:uppercase;color:#475569;letter-spacing:1px;margin-bottom:6px}
+.audit-stat-value{font-size:26px;font-weight:900;color:#0f172a}
+.audit-stat-value.profit-positive{color:#059669}
+.audit-stat-value.profit-negative{color:#dc2626}
+.audit-breakdown-title{color:#fff;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;margin-top:18px;margin-bottom:10px;text-shadow:1px 1px 3px rgba(0,0,0,.4)}
+.audit-table-wrapper{background:rgba(255,255,255,.97);border-radius:14px;padding:4px;overflow-x:auto;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.audit-table{width:100%;border-collapse:collapse;font-size:13px}
+.audit-table th{background:#0d9488;color:#fff;padding:10px 8px;text-align:left;font-weight:900;font-size:11px;text-transform:uppercase}
+.audit-table td{padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-weight:700}
+.audit-table .profit-cell{color:#059669;font-weight:900}
+#receiptContainer{background:#fff;color:#000;font-family:"Times New Roman",Times,serif;position:relative;width:100%;padding:20px;box-sizing:border-box;overflow:hidden;border-radius:12px}
+#receiptContainer .receipt-header{display:flex;align-items:center;gap:10px;border-bottom:2px solid #0d9488;padding-bottom:10px;margin-bottom:15px;position:relative;z-index:2}
+#receiptContainer .receipt-header img{width:45px;height:45px;object-fit:contain}
+#receiptContainer .receipt-header h2{font-size:18px;color:#0d9488;margin:0;text-transform:uppercase;line-height:1.2}
+#receiptContainer .receipt-header p{font-size:12px;margin:0;color:#555;font-family:'Segoe UI',sans-serif}
+#receiptContainer .receipt-body{position:relative;z-index:2}
+#receiptContainer .receipt-table{width:100%;border-collapse:collapse;margin-bottom:15px;font-size:15px}
+#receiptContainer .receipt-table th{background:#f1f5f9;color:#334155;padding:8px;text-align:left;border-bottom:1px dashed #ccc;font-family:'Segoe UI',sans-serif;font-size:12px}
+#receiptContainer .receipt-table td{padding:8px;text-align:left;border-bottom:1px dashed #ccc}
+#receiptContainer .receipt-table .drug-name{font-style:italic}
+#receiptContainer .receipt-total{font-size:20px;font-weight:bold;color:#059669;text-align:right;margin-top:10px;border-top:2px solid #059669;padding-top:10px}
+#receiptContainer .receipt-footer{text-align:left;font-size:11px;color:#777;margin-top:0;font-family:'Segoe UI',sans-serif;position:relative;z-index:2;line-height:1.4}
+.toast{position:fixed !important;bottom:calc(20px + env(safe-area-inset-bottom)) !important;left:50% !important;transform:translateX(-50%) !important;padding:16px 24px;border-radius:12px;color:#fff;font-weight:900;z-index:9998 !important;box-shadow:0 10px 25px rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .3s, visibility .3s;pointer-events:none;text-align:center;width:90%;max-width:400px;font-size:15px;display:block !important;}
+.toast.show{opacity:1 !important;visibility:visible !important;}
+.toast.success{background:#059669}
+.toast.error{background:#dc2626}
+.pw-container{position:relative}
+.eye-icon{position:absolute;right:15px;top:16px;cursor:pointer;font-size:20px;z-index:10;padding:4px;-webkit-tap-highlight-color:transparent;user-select:none;background:none;border:none}
+.fav-btn{background:#ccfbf1;color:#0f766e;border:1px solid #14b8a6;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.alert-item{padding:12px;border-radius:8px;margin-bottom:8px;font-size:14px;font-weight:600;border-left:4px solid}
+.alert-item.danger{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.alert-item.warning{background:#fef3c7;border-color:#d97706;color:#92400e}
+.alert-item.info{background:#dbeafe;border-color:#2563eb;color:#1e40af}
+#masterDrawer{position:fixed;top:0;left:0;width:85%;max-width:320px;height:100%;background:linear-gradient(160deg,#0d9488,#1e3a8a);z-index:1500;transform:translateX(-100%);transition:transform .3s cubic-bezier(0.4,0,0.2,1);box-shadow:5px 0 25px rgba(0,0,0,.5);padding:20px;overflow-y:auto;color:#fff;border-right:2px solid #5eead4;padding-top:max(20px, env(safe-area-inset-top))}
+#masterDrawer.active{transform:translateX(0)}
+.drawer-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:1400;display:none;backdrop-filter:blur(2px)}
+.drawer-overlay.active{display:block}
+.drawer-section-title{font-size:12px;font-weight:800;text-transform:uppercase;color:#5eead4;margin-bottom:10px;margin-top:20px;letter-spacing:1px}
+.role-btn{background:rgba(255,255,255,.15);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.3);padding:12px;border-radius:12px;margin-bottom:8px;width:100%;text-align:left;font-weight:bold;font-size:15px;color:#fff;cursor:pointer;transition:.2s}
+.audit-period-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:10px 14px;border-radius:10px;margin-bottom:6px;width:100%;text-align:left;font-weight:700;font-size:14px;color:#e0f2fe;cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:center}
+.audit-period-btn::after{content:'›';font-size:20px;color:#5eead4;font-weight:900}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.toggle-switch{position:relative;width:44px;height:24px;background:rgba(255,255,255,.2);border-radius:12px;cursor:pointer;transition:.3s;flex-shrink:0}
+.toggle-switch.active{background:#10b981}
+.toggle-switch::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.3s}
+.toggle-switch.active::after{left:23px}
+.admin-card{background:rgba(0,0,0,.05);border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center}
+.search-bar{width:100%;padding:10px 15px;border-radius:20px;border:1px solid var(--border-color);background:var(--input-bg);color:var(--text-main);outline:none;margin-bottom:15px}
+.pagination-btn{display:block;width:100%;padding:12px;margin-top:12px;background:transparent;border:2px dashed var(--border-color);color:var(--text-muted);border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;text-transform:uppercase}
+.history-row{padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.recent-row{padding:10px 12px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border-color);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.storage-warning{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b;color:#92400e;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-weight:700;font-size:14px}
+.storage-warning.danger{background:linear-gradient(135deg,#fee2e2,#fecaca);border-color:#dc2626;color:#991b1b}
+.email-unverified-hint{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:8px 12px;border-radius:8px;font-size:12px;margin-top:8px}
+.dispense-qty-input{width:70px;padding:8px;border:2px solid #d97706;border-radius:8px;font-size:16px;font-weight:900;text-align:center;background:#fff;color:#0f172a}
+.dispense-qty-input:focus{outline:2px solid #0d9488}
+.cooldown-hint{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:8px 12px;border-radius:8px;font-size:12px;margin-top:8px;}
+#editProfileOldPassword{margin-bottom:8px}
+@media print{body *{visibility:hidden}#receiptContainer,#receiptContainer *{visibility:visible}#receiptContainer{position:static;left:auto;top:auto;width:100%;border-radius:0}.no-print{display:none!important}@page{margin:0}}
+.ack-item{padding:12px;border-radius:10px;margin-bottom:8px;font-size:13px;font-weight:600;border-left:4px solid #0d9488;background:var(--input-bg)}
+.ack-item .ack-patient{font-weight:900;color:var(--text-main);font-size:14px;margin-bottom:2px}
+.ack-item .ack-meta{font-size:12px;color:var(--text-muted)}
+.ack-item .ack-status{font-weight:900;text-transform:uppercase;font-size:12px;margin-top:4px}
+.ack-status.dispensed{color:#047857}
+.ack-status.partial{color:#b45309}
+.ack-status.rejected{color:#b91c1c}
+.ack-status.auto-rejected{color:#991b1b;font-style:italic}
+.stat-half { transition: box-shadow .15s ease, filter .15s ease; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.stat-half.active { box-shadow: 0 0 0 3px rgba(255,255,255,0.7), 0 6px 20px rgba(0,0,0,0.25); z-index: 2; position: relative; }
+body.dark-mode .stat-half.active { box-shadow: 0 0 0 3px rgba(255,255,255,0.8), 0 8px 24px rgba(0,0,0,0.6); }
+.skeleton-loader { padding: 8px; width: 100%; box-sizing: border-box; }
+.skeleton-bg { background: linear-gradient(90deg, rgba(13, 148, 136, 0.08) 25%, rgba(13, 148, 136, 0.25) 50%, rgba(13, 148, 136, 0.08) 75%); background-size: 200% 100%; animation: skeleton-shimmer 1.5s infinite; }
+.skeleton-card { border-radius: 16px; margin-bottom: 16px; padding: 16px; border: 1px solid rgba(13, 148, 136, 0.15); border-left: 6px solid rgba(13, 148, 136, 0.4); background: var(--bg-card); }
+.skeleton-title { height: 24px; width: 50%; border-radius: 4px; margin-bottom: 12px; }
+.skeleton-text { height: 14px; width: 100%; border-radius: 4px; margin-bottom: 8px; }
+.skeleton-text.short { width: 40%; }
+.skeleton-box { height: 60px; width: 100%; border-radius: 8px; margin-top: 12px; }
+.skeleton-table-row { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
+.skeleton-cell { height: 16px; border-radius: 4px; }
+.skeleton-cell.wide { flex: 2; }
+.skeleton-cell.narrow { flex: 1; }
+.skeleton-cell.tiny { flex: 0.5; }
+.skeleton-modal-block { height: 70px; width: 100%; border-radius: 8px; margin-bottom: 12px; }
+@keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+body.dark-mode .skeleton-bg { background: linear-gradient(90deg, rgba(13, 148, 136, 0.05) 25%, rgba(13, 148, 136, 0.35) 50%, rgba(13, 148, 136, 0.05) 75%); background-size: 200% 100%; }
+body.dark-mode .skeleton-card { border: 1px solid rgba(13, 148, 136, 0.2); border-left: 6px solid rgba(13, 148, 136, 0.5); }
+#splashLoader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity .4s ease;
+    background: #ccfbf1;
+}
+html.preload-dark #splashLoader { background: #0f172a; }
+html.preload-ocean #splashLoader { background: #ccfbf1; }
+#splashLoader.splash-fading {
+    opacity: 0;
+    pointer-events: none;
+}
+#splashLoader .splash-caption {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 95vw;
+    background: linear-gradient(90deg, #0f766e, #0d9488, #0284c7, #0d9488, #0f766e);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rgb-shimmer 3s linear infinite, text-pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.15));
+}
+html.preload-dark #splashLoader .splash-caption {
+    filter: drop-shadow(0px 4px 8px rgba(255, 255, 255, 0.2));
+}
+@keyframes rgb-shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes text-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+#splashLoader .splash-caption::after {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    text-align: left;
+    animation: splash-ellipsis 1.6s steps(1, end) infinite;
+}
+@keyframes splash-ellipsis {
+    0%, 20% { content: ""; }
+    40% { content: "."; }
+    60% { content: ".."; }
+    80%, 100% { content: "..."; }
+}
+.table-container table,
+.admin-modal-content .admin-card table,
+.audit-table,
+.receipt-table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+.table-container thead th,
+.inv-table thead th,
+.audit-table thead th {
+    background: linear-gradient(135deg, #0d9488, #2563eb);
+    color: #ffffff !important;
+    font-weight: 900;
+    font-style: normal;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 3px solid #0f172a;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.audit-table thead th {
+    background: #0d9488;
+    font-size: 11px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.table-container tbody td,
+.inv-table tbody td,
+.audit-table tbody td {
+    padding: 15px 14px;
+    border: 2px solid var(--border-color);
+    font-weight: 800;
+    font-style: italic;
+    color: var(--text-main);
+    vertical-align: middle;
+}
+.inv-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    text-align: left;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: 0.2px;
+    background: var(--bg-card);
+    border: 3px solid #0d9488;
+}
+.inv-table td {
+    white-space: nowrap;
+}
+.inv-table th:nth-child(1),
+.inv-table td:nth-child(1) {
+    white-space: nowrap;
+    min-width: 40px;
+    max-width: 60px;
+    text-align: center;
+    font-weight: 900;
+    font-style: normal;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+.inv-table th:nth-child(2),
+.inv-table td:nth-child(2) {
+    white-space: normal;
+    min-width: 180px;
+    max-width: 260px;
+    word-break: break-word;
+    line-height: 1.35;
+    font-weight: 900;
+    font-style: italic;
+    color: #0d9488;
+    font-size: 15px;
+}
+.inv-table tbody tr {
+    transition: background 0.18s ease;
+}
+.inv-table tbody tr:nth-child(even) td {
+    background: rgba(13, 148, 136, 0.045);
+}
+.inv-table tbody tr:hover td {
+    background: rgba(13, 148, 136, 0.14) !important;
+    cursor: pointer;
+}
+#staffTableBody td {
+    font-weight: 800;
+    font-style: italic;
+}
+#staffTableBody td:first-child {
+    font-weight: 900;
+    font-style: italic;
+    color: #0d9488;
+}
+.audit-table td {
+    font-style: italic;
+    font-weight: 700;
+}
+.audit-table .profit-cell {
+    font-style: italic;
+    font-weight: 900;
+}
+#adjustmentsModal .table-container td {
+    font-style: italic;
+    font-weight: 700;
+}
+#adjustmentsModal .table-container td:first-child {
+    font-weight: 800;
+}
+#purchaseListBody table td,
+#purchaseListBody table th {
+    font-style: italic;
+    font-weight: 800;
+}
+#purchaseListBody table th {
+    font-style: normal;
+    font-weight: 900;
+    color: #0f172a;
+    background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+    border-bottom: 2px solid #0d9488;
+}
+.receipt-table td,
+.receipt-table th {
+    font-style: normal;
+    font-weight: 700;
+}
+.receipt-table td.drug-name {
+    font-style: italic;
+    font-weight: 700;
+}
+.inv-table td .status-ok,
+.inv-table td .status-low,
+.inv-table td .status-rej,
+.inv-table td .status-near,
+.inv-table td .status-vnear,
+.table-container td .status-ok,
+.table-container td .status-low,
+.table-container td .status-rej {
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+}
+.inv-table .action-menu-btn {
+    font-style: normal;
+    font-weight: 900;
+    font-size: 18px;
+    background: #0d9488;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: 0 3px 8px rgba(13, 148, 136, 0.35);
+}
+.inv-table .action-menu-btn:hover {
+    background: #0f766e;
+}
+body.dark-mode .table-container thead th,
+body.dark-mode .inv-table thead th,
+body.dark-mode .audit-table thead th {
+    background: linear-gradient(135deg, #115e59, #1e3a8a);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+body.dark-mode .table-container tbody td,
+body.dark-mode .inv-table tbody td,
+body.dark-mode .audit-table tbody td {
+    border-color: #475569;
+}
+body.dark-mode .inv-table {
+    border-color: #5eead4;
+}
+body.dark-mode .inv-table td:nth-child(2),
+body.dark-mode #staffTableBody td:first-child {
+    color: #5eead4;
+}
+body.dark-mode .inv-table tbody tr:nth-child(even) td {
+    background: rgba(94, 234, 212, 0.06);
+}
+body.dark-mode .inv-table tbody tr:hover td {
+    background: rgba(94, 234, 212, 0.16) !important;
+}
+body.ocean-mode .table-container thead th,
+body.ocean-mode .inv-table thead th,
+body.ocean-mode .audit-table thead th {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+}
+#btnRefresh {
+    background: linear-gradient(135deg, #0d9488, #2563eb);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(13,148,136,.4);
+    transition: transform .15s ease, filter .15s ease, background .15s ease, color .15s ease;
+}
+#btnRefresh svg { display: block; transform-origin: center; }
+#btnRefresh:hover { filter: brightness(1.15); }
+#btnRefresh:active { transform: scale(.95); }
+#btnRefresh:disabled { opacity: .75; cursor: not-allowed; }
+#btnRefresh.refreshing { animation: refresh-spin 1s linear infinite; }
+@keyframes refresh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+body.dark-mode #btnRefresh {
+    background: linear-gradient(135deg, #115e59, #1e3a8a);
+    color: #5eead4;
+    border-color: rgba(255,255,255,.25);
+    box-shadow: 0 2px 6px rgba(17,94,89,.45);
+}
+body.dark-mode #btnRefresh:hover { filter: brightness(1.2); }
+body.ocean-mode #btnRefresh {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #ffffff;
+    border-color: rgba(255,255,255,.35);
+}
+#refreshClickCatcher { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 900; background: transparent; display: none; }
+#refreshClickCatcher.active { display: block; }
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-bg { animation: none; }
+    #splashLoader .splash-caption { animation: none; }
+    #splashLoader .splash-caption::after { animation: none; }
+    #btnRefresh.refreshing { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+}
+.ui-disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+.ui-disabled-clickable {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+</style>
+</head>
+<body>
+<div id="splashLoader">
+    <div class="splash-caption">Loading KARL D-SHOP</div>
+    <div id="splashError" class="hidden" style="text-align:center; padding:24px; max-width:320px; margin-top:32px; background:rgba(0,0,0,0.6); border-radius:16px; backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.2);">
+        <p style="font-weight:700; color:#fca5a5; margin-bottom:16px; font-size:15px;">Could not load the app.<br>Please check your internet and try again.</p>
+        <button id="btnSplashRetry" class="btn btn-danger" style="width:100%;">Retry</button>
+    </div>
+</div>
+
+<div id="authScreen" class="hidden">
+<div class="card" style="padding:30px">
+<div class="text-center mb-4">
+<img src="logo.png" class="logo-img" style="width:80px;height:80px;margin:0 auto 10px auto;display:block;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1)">
+<h1 id="loginAppName" style="font-size:26px;color:#0d9488;font-weight:900;letter-spacing:1px">KARL D-SHOP</h1>
+<p style="color:#475569;font-size:14px;font-weight:700">Gundo Meskel Health S.C</p>
+</div>
+
+<div id="loginForm">
+<input type="email" id="loginEmail" class="input-field" placeholder="Email" autocomplete="email" required>
+<div class="pw-container">
+<input type="password" id="loginPassword" class="input-field" placeholder="Password" autocomplete="current-password" required>
+<button type="button" class="eye-icon" data-pw-toggle="loginPassword" aria-label="Show password">👁️</button>
+</div>
+<button id="btnLogin" class="btn btn-primary mt-2">Login</button>
+<p class="text-center text-sm mt-4 font-bold" style="color:#475569">No account? <span style="color:#0d9488;cursor:pointer" id="btnShowSignup" role="button" tabindex="0">Sign Up</span></p>
+</div>
+
+<div id="signupForm" class="hidden">
+<input type="text" id="signupName" class="input-field" placeholder="Full Name (max 20 chars)" maxlength="20" autocomplete="name" required>
+<input type="email" id="signupEmail" class="input-field" placeholder="Email" autocomplete="email" required>
+<div class="pw-container">
+<input type="password" id="signupPassword" class="input-field" placeholder="Password (min 8 chars)" autocomplete="new-password" minlength="8" required>
+<button type="button" class="eye-icon" data-pw-toggle="signupPassword" aria-label="Show password">👁️</button>
+</div>
+<button id="btnSignup" class="btn btn-success mt-2">Sign Up</button>
+<p class="text-center text-xs mt-2" style="color:#475569">The pharmacy owner will assign your role (Prescriber or Pharmacist) when approving your account.</p>
+<p class="text-center text-sm mt-4 font-bold" style="color:#475569">Have an account? <span style="color:#0d9488;cursor:pointer" id="btnShowLogin" role="button" tabindex="0">Login</span></p>
+</div>
+</div>
+</div>
+<div id="mainApp" class="hidden">
+<div class="header">
+<div class="header-top">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" id="drawerToggleBtn" class="menu-icon hidden" aria-label="Open menu" style="background:none;border:none">☰</button>
+<span id="headerAppName" class="header-text" style="font-size:16px;white-space:nowrap">GMH Rx</span>
+</div>
+<div style="display:flex;justify-content:center;align-items:center"><span id="liveDot" role="status" aria-label="Connection status" title="Live connection status"></span></div>
+<div style="display:flex;justify-content:flex-end;align-items:center">
+<button type="button" id="userNameDisplay" class="header-text" aria-label="Open profile" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;cursor:pointer;background:none;border:none;color:#fff;font-weight:900">Loading...</button>
+</div>
+</div>
+<div class="header-bottom">
+<div style="display:flex;justify-content:flex-start"><span id="headerDate" class="header-text date-text">📅 DATE</span></div>
+<div style="display:flex;justify-content:center;align-items:center;gap:12px">
+<button id="btnInstall" class="btn-install hidden" style="margin:0" aria-label="Install app">📱 Install</button>
+<button id="btnAlerts" class="btn-alert hidden" style="margin:0" aria-label="Alerts">🔔 <span id="alertBadge" class="badge hidden">0</span></button>
+<button id="btnPrescriberAck" class="btn-alert hidden" style="margin:0" title="Prescription Updates" aria-label="Prescription Updates">📬 <span id="ackBadge" class="badge hidden">0</span></button>
+</div>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:10px">
+<button id="btnRefresh" class="hidden" title="Refresh" aria-label="Refresh">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 11a8 8 0 1 0-2.3 5.7"/>
+<polyline points="20 4 20 11 13 11"/>
+</svg>
+</button>
+<button id="btnLogout" aria-label="Logout" style="background:transparent;border:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#ef4444">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+<mask id="cutout"><rect width="24" height="24" fill="white"/><rect x="11" y="9" width="10" height="6" fill="black"/></mask>
+<circle cx="11" cy="12" r="9" stroke-width="3" mask="url(#cutout)"/>
+<line x1="13" y1="12" x2="21" y2="12" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+
+<div class="p-4" style="max-width:1100px;margin:0 auto">
+
+<div id="storageWarning" class="storage-warning hidden"></div>
+
+<div id="systemLockedScreen" class="hidden text-center" style="margin-top:50px">
+<div class="card" style="background:#fee2e2;border-color:#ef4444;padding:40px 20px">
+<h1 style="font-size:60px;margin-bottom:10px">🔒</h1>
+<h2 class="font-bold" style="font-size:24px;color:#b91c1c">SYSTEM LOCKED</h2>
+<p class="font-bold mt-4" style="color:#dc2626">The pharmacy is currently closed.</p>
+<p class="mt-2" style="color:#dc2626">Please contact the Owner to unlock the system.</p>
+<button id="btnLockedLogout" class="btn btn-danger mt-8" style="max-width:200px;margin:20px auto 0 auto">Logout</button>
+</div>
+</div>
+
+<div id="prescriberDashboard" class="hidden">
+<div id="prescriberContent">
+<div class="card mb-4" style="padding:12px;background:var(--input-bg)">
+<div class="text-xs font-bold text-slate-500 mb-2 uppercase">Top Prescribed</div>
+<div id="favoritesContainer" class="flex gap-2" style="overflow-x:auto;padding-bottom:4px">
+<div class="text-xs text-slate-400 p-2">Loading favorites...</div>
+</div>
+</div>
+
+<div class="form-grid">
+<div class="card patient-card">
+<h3>Patient Details</h3>
+<input type="text" id="docPatientName" class="input-field" placeholder="Name (max 20 chars)" maxlength="20">
+<input type="text" id="docPatientMRN" class="input-field" placeholder="MRN (3-10 digits)" maxlength="10" inputmode="numeric" pattern="[0-9]{3,10}">
+<div class="flex gap-2">
+<select id="docPatientSex" class="input-field" style="width:50%" aria-label="Patient sex">
+<option value="" disabled selected>Sex</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+<input type="number" id="docPatientAge" class="input-field" placeholder="Age" min="0" max="130" inputmode="numeric" style="width:50%">
+</div>
+<input type="text" id="docPatientDiagnosis" class="input-field" placeholder="Diagnosis (max 50)" maxlength="50">
+</div>
+
+<div class="card medication-card">
+<h3>Medication</h3>
+<div style="position:relative">
+<input type="text" id="docDrugSearch" class="input-field" placeholder="Search drug by name..." autocomplete="off" aria-label="Search drug">
+<div id="drugDropdown" class="autocomplete-dropdown hidden"></div>
+</div>
+<div id="doseFields" class="hidden">
+<div id="selectedDrugDisplay" class="text-sm font-bold mb-4" style="color:#0d9488;background:#ccfbf1;padding:8px;border-radius:8px"></div>
+<div class="flex gap-2 mb-4">
+<select id="docRoute" class="input-field" style="width:33%" aria-label="Route">
+<option value="PO">PO (Oral)</option>
+<option value="IV">IV</option>
+<option value="IM">IM</option>
+<option value="SC">SC</option>
+<option value="PR">PR</option>
+<option value="SL">SL</option>
+<option value="Topical">Topical</option>
+<option value="Ophthalmic">Ophthalmic</option>
+<option value="Otic">Otic</option>
+<option value="Nasal">Nasal</option>
+<option value="Inhalation">Inhalation</option>
+<option value="Vaginal">Vaginal</option>
+<option value="Rectal">Rectal</option>
+</select>
+<input type="number" id="docDose" class="input-field" placeholder="Dose" step="0.01" min="0.01" style="width:34%">
+<select id="docDoseUnit" class="input-field" style="width:33%" aria-label="Dose unit">
+<option value="mg">mg</option>
+<option value="g">g</option>
+<option value="ml">ml</option>
+<option value="%">%</option>
+<option value="IU">IU</option>
+<option value="mcg">mcg</option>
+</select>
+</div>
+<div class="flex gap-2 mb-4">
+<select id="docFrequency" class="input-field" style="width:50%" aria-label="Frequency">
+<option value="OD">OD (once daily)</option>
+<option value="BID">BID (twice daily)</option>
+<option value="TID" selected>TID (three times)</option>
+<option value="QID">QID (four times)</option>
+<option value="Q4H">Q4H (every 4 hours)</option>
+<option value="PRN">PRN (as needed)</option>
+<option value="STAT">STAT (immediately)</option>
+</select>
+<div id="durationWrapper" style="width:50%">
+<input type="number" id="docDuration" class="input-field" placeholder="Days" min="1" max="365" style="width:100%">
+</div>
+</div>
+<div id="quantityContainer" class="hidden">
+<label class="text-xs font-bold text-slate-500 uppercase mb-2" id="quantityLabel">Total Quantity</label>
+<input type="number" id="docQuantity" class="input-field" placeholder="Quantity" min="1">
+<div id="quantityHint" class="text-xs" style="color:#64748b;margin-top:-8px;margin-bottom:8px"></div>
+</div>
+<button id="btnAddDrug" class="btn btn-warning mt-2">Add Drug</button>
+</div>
+</div>
+</div>
+
+<div class="card mt-4">
+<h3 class="font-bold mb-4 text-lg text-slate-800">Current RX <span id="rxItemCount" class="text-teal-600">(0)</span></h3>
+<ul id="currentRxList" class="mb-4" style="list-style:none;font-size:14px"></ul>
+<button id="btnSubmitRX" class="btn btn-success text-lg">Submit to Pharmacy</button>
+</div>
+
+<div class="card mt-4">
+<div class="flex justify-between items-center mb-4" id="historyToggle" style="cursor:pointer" role="button" tabindex="0">
+<h3 class="font-bold text-lg text-slate-800">History</h3>
+<div class="flex gap-2 items-center">
+<button id="btnOpenHistoryModal" class="btn btn-primary btn-sm">See All</button>
+<span id="historyToggleIcon" style="font-size:20px">▼</span>
+</div>
+</div>
+<div id="prescriberHistory" class="text-sm">Loading...</div>
+<button id="btnHistoryMore" class="pagination-btn hidden">See More</button>
+</div>
+</div>
+</div>
+
+<div id="pharmacistDashboard" class="hidden">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl text-slate-800">Queue</h2>
+</div>
+<input type="text" id="queueSearch" class="search-bar" placeholder="🔍 Search by patient name or MRN...">
+<div id="pharmacyQueue"></div>
+<div class="card mt-8" id="recentlyDispensedCard">
+<div class="flex justify-between items-center" id="recentToggle" style="cursor:pointer" role="button" tabindex="0">
+<h3 class="font-bold text-lg text-slate-800">Recently Dispensed</h3>
+<span id="recentToggleIcon" style="font-size:20px">▼</span>
+</div>
+<div id="recentlyDispensedList" class="mt-4"></div>
+<button id="btnRecentMore" class="pagination-btn hidden">See More</button>
+</div>
+</div>
+
+<div id="ownerDashboard" class="hidden">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl text-slate-800">Dashboard</h2>
+</div>
+<div class="stat-grid">
+<div class="stat-card">
+<div class="stat-half revenue" data-dashboard-action="audit-today" role="button" tabindex="0">
+<div class="stat-title">Revenue Today</div>
+<div class="stat-value" id="ownerRevenueToday"><span class="val-num">0</span><span class="val-cur">ETB</span></div>
+</div>
+<div class="stat-half profit" data-dashboard-action="audit-today" role="button" tabindex="0">
+<div class="stat-title">Profit Today</div>
+<div class="stat-value" id="ownerProfitToday"><span class="val-num">0</span><span class="val-cur">ETB</span></div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-half unsold-retail" data-dashboard-action="purchase-list" role="button" tabindex="0">
+<div class="stat-title">Inventory Value (Retail)</div>
+<div class="stat-value" id="ownerUnsoldRetail"><span class="val-num">0</span><span class="val-cur">ETB</span></div>
+</div>
+<div class="stat-half unsold-cost" data-dashboard-action="purchase-list" role="button" tabindex="0">
+<div class="stat-title">Inventory Value (Cost)</div>
+<div class="stat-value" id="ownerUnsoldCost"><span class="val-num">0</span><span class="val-cur">ETB</span></div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-half rx-today" data-dashboard-action="audit-today" role="button" tabindex="0">
+<div class="stat-title">RX Today</div>
+<div class="stat-value" id="ownerRxCount"><span class="val-num">0</span></div>
+</div>
+<div class="stat-half rx-pending" data-dashboard-action="pending-rx" role="button" tabindex="0">
+<div class="stat-title">RX Pending</div>
+<div class="stat-value" id="ownerPendingRxCount"><span class="val-num">0</span></div>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-half stock" id="filterStockCard" data-inv-tab="stock" role="button" tabindex="0">
+<div class="stat-title">Out of Stock</div>
+<div class="stat-value" id="ownerStockOutCount"><span class="val-num">0</span></div>
+</div>
+<div class="stat-half expiry" id="filterExpiryCard" data-inv-tab="expiry" role="button" tabindex="0">
+<div class="stat-title">Expired</div>
+<div class="stat-value" id="ownerExpiredCount"><span class="val-num">0</span></div>
+</div>
+</div>
+</div>
+
+<div class="flex justify-between items-center mb-4 mt-8" style="flex-wrap:wrap;gap:8px">
+<h2 class="font-bold text-xl text-slate-800">Inventory</h2>
+<div class="flex gap-2 items-center">
+<button id="btnTransfer" class="btn btn-primary btn-sm" style="background:#0ea5e9;border:none">🔄 Transfer</button>
+<button id="btnBulkSale" class="btn btn-primary btn-sm" style="background:#8b5cf6;border:none">💼 Bulk Sale</button>
+<button id="btnPurchaseCalculator" class="btn btn-primary btn-sm" style="background:#10b981;border:none">🧮 Calculator</button>
+<button id="btnPurchaseList" class="btn btn-warning btn-sm" style="background:#d97706;border:none">📋 Purchase List</button>
+<button id="btnAddInventory" class="btn btn-primary btn-sm">Add Drug</button>
+</div>
+</div>
+
+<div class="inventory-search-wrap">
+<input type="text" id="inventorySearch" class="search-bar" placeholder="🔍 Search inventory by name..." autocomplete="off" aria-label="Search inventory">
+<button type="button" id="inventorySearchClear" class="inventory-search-clear" aria-label="Clear search">✕</button>
+</div>
+
+<div id="countBanner" class="count-banner hidden"></div>
+
+<div style="width: 100%; overflow: hidden;">
+    <div class="table-container mb-8" style="width: 100%; display: block; overflow-x: auto;">
+    <table class="inv-table">
+    <thead><tr><th>No.</th><th>Drug Name</th><th>Strength</th><th>Store</th><th>Dispensary</th><th>Max</th><th>Buy Price</th><th>Sell Price</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="inventoryTableBody"></tbody>
+    </table>
+    </div>
+    <button id="btnInventoryMore" class="pagination-btn hidden">Show More</button>
+</div>
+
+<h2 class="font-bold text-xl text-slate-800 mb-4 mt-8">Staff Management</h2>
+<div style="width: 100%; overflow: hidden;">
+    <div class="table-container" style="width: 100%; display: block; overflow-x: auto;">
+    <table style="width: 100%; min-width: 500px;">
+    <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="staffTableBody"></tbody>
+    </table>
+    </div>
+</div>
+</div>
+
+</div>
+</div>
+<div id="drawerOverlay" class="drawer-overlay"></div>
+<div id="masterDrawer">
+<div class="flex justify-between items-center mb-2" style="border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:10px">
+<h2 class="font-bold text-xl" style="color:#fff">Menu</h2>
+<button id="btnCloseDrawer" aria-label="Close menu" style="background:none;border:none;font-size:24px;cursor:pointer;color:#fff">&times;</button>
+</div>
+<div class="drawer-section-title">Role View</div>
+<div id="drawerRoleContainer"></div>
+<div id="drawerAuditContainer" class="hidden">
+<div class="drawer-section-title">📊 Audit</div>
+<button class="audit-period-btn" data-audit-period="today">Today</button>
+<button class="audit-period-btn" data-audit-period="7d">Last 7 Days</button>
+<button class="audit-period-btn" data-audit-period="3m">Last 3 Months</button>
+<button class="audit-period-btn" data-audit-period="6m">Last 6 Months</button>
+<button class="audit-period-btn" data-audit-period="9m">Last 9 Months</button>
+<button class="audit-period-btn" data-audit-period="1y">Last 1 Year</button>
+<button class="audit-period-btn" data-audit-period="all">All Time</button>
+</div>
+<div class="drawer-section-title" style="margin-top:30px">Settings</div>
+<div id="drawerAppNameContainer" class="hidden" style="background:rgba(0,0,0,.2);padding:12px;border-radius:12px;margin-bottom:10px">
+<label style="font-size:12px;font-weight:bold;color:#5eead4;text-transform:uppercase">App Name</label>
+<div class="flex gap-2 mt-2">
+<input type="text" id="setAppName" value="" style="flex:1;padding:8px;border-radius:8px;border:none;outline:none;font-size:14px;background:rgba(255,255,255,.9);color:#0f172a">
+<button id="btnSaveAppName" class="btn btn-primary btn-sm" style="width:auto">Save</button>
+</div>
+</div>
+<div style="background:rgba(0,0,0,.2);padding:12px;border-radius:12px;margin-bottom:10px">
+<label style="font-size:12px;font-weight:bold;color:#5eead4;text-transform:uppercase;display:block;margin-bottom:8px">Theme</label>
+<div class="toggle-row"><span>☀️ Light</span><div id="toggle-light" class="toggle-switch" role="switch" tabindex="0"></div></div>
+<div class="toggle-row"><span>🌙 Dark</span><div id="toggle-dark" class="toggle-switch" role="switch" tabindex="0"></div></div>
+<div class="toggle-row" style="border-bottom:none"><span>🌊 Ocean</span><div id="toggle-ocean" class="toggle-switch" role="switch" tabindex="0"></div></div>
+</div>
+<div id="drawerLockContainer" class="toggle-row hidden" style="background:rgba(0,0,0,.2);padding:12px;border-radius:12px;margin-bottom:10px">
+<span style="font-weight:bold">🔒 Lock System</span>
+<div id="toggle-lock" class="toggle-switch" role="switch" tabindex="0"></div>
+</div>
+<button id="drawerExportBtn" class="btn btn-warning hidden" style="margin-top:10px">📥 Export All Data</button>
+<button id="drawerClearHistoryBtn" class="btn btn-danger hidden" style="margin-top:10px">🗑️ Clear History</button>
+<button id="drawerLogoutBtn" class="btn btn-outline" style="margin-top:10px;color:#fff;border-color:#fff">🚪 Logout</button>
+</div>
+
+<div id="profileModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="profileModalTitle" style="color:#0f766e">My Profile</h2>
+<button data-close-modal="profileModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<label class="text-xs font-bold text-slate-500 uppercase">Full Name (max 20 chars)</label>
+<input type="text" id="editProfileName" class="input-field" maxlength="20">
+<div id="nameCooldownHint" class="cooldown-hint hidden"></div>
+<button id="btnSaveProfile" class="btn btn-success mt-2">Save Name</button>
+<hr style="margin: 20px 0; border-color: var(--border-color);">
+<label class="text-xs font-bold text-slate-500 uppercase">Change Password</label>
+<div class="pw-container">
+    <input type="password" id="editProfileOldPassword" class="input-field" placeholder="Current password" autocomplete="current-password">
+    <button type="button" class="eye-icon" data-pw-toggle="editProfileOldPassword" aria-label="Show password">👁️</button>
+</div>
+<div class="pw-container">
+    <input type="password" id="editProfilePassword" class="input-field" placeholder="New password (min 8 chars)" minlength="8" autocomplete="new-password">
+    <button type="button" class="eye-icon" data-pw-toggle="editProfilePassword" aria-label="Show password">👁️</button>
+</div>
+<button id="btnSavePassword" class="btn btn-warning mt-2">Update Password</button>
+<div id="emailUnverifiedHint" class="email-unverified-hint hidden" style="margin-top:10px;">📧 Your email is not verified. Verify it to enable password reset. Contact the owner if you need help.</div>
+</div>
+</div>
+
+<div id="historyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="historyModalTitle" style="color:#0f766e">Full History</h2>
+<button data-close-modal="historyModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<input type="text" id="historySearch" class="search-bar" placeholder="🔍 Search by patient name or MRN...">
+<div id="historyModalList" style="max-height:60vh;overflow-y:auto"></div>
+</div>
+</div>
+
+<div id="alertsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="alertsModalTitle" style="color:#1d4ed8">Alerts</h2>
+<button data-close-modal="alertsModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<div id="alertsList">
+<button data-close-modal="alertsModal" class="btn btn-primary mt-4 hidden">Close</button>
+</div>
+</div>
+</div>
+
+<div id="prescriberAckModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="prescriberAckTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="prescriberAckTitle" style="color:#0f766e">Prescription Updates</h2>
+<button data-close-modal="prescriberAckModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-4" style="color:var(--text-muted)">Your prescriptions that have been processed by the pharmacy. Clicking Close will mark them as seen.</p>
+<div id="prescriberAckList"></div>
+<button id="btnAckClose" class="btn btn-primary mt-4">Close</button>
+</div>
+</div>
+
+<div id="pendingRxModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pendingRxTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="pendingRxTitle" style="color:#4f46e5">Pending Prescriptions</h2>
+<button data-close-modal="pendingRxModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-4" style="color:var(--text-muted)">These prescriptions are waiting in the pharmacy queue. Read-only — no actions here.</p>
+<div id="pendingRxList" style="max-height:50vh;overflow-y:auto"></div>
+<button id="btnGoToPharmacist" class="btn btn-primary mt-4">💊 Go to Pharmacist View</button>
+</div>
+</div>
+
+<div id="dispenseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dispenseTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="dispenseTitle" style="color:#0f766e">Dispense</h2>
+<button data-close-modal="dispenseModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<div id="dispensePatientInfo" class="text-xs mb-4" style="color:var(--text-muted); background:var(--input-bg); padding:8px; border-radius:8px;"></div>
+<p class="text-xs mb-4" style="color:var(--text-muted)">Enter the quantity to give for each item. Leave as-is to give the full prescribed amount. Unused quantities return to stock automatically.</p>
+<div id="dispenseItemsContainer"></div>
+<div id="dispenseTotalPreview" class="text-lg font-bold mt-4" style="color:#059669;text-align:right"></div>
+<button id="btnConfirmDispense" class="btn btn-success mt-4">Confirm Dispense</button>
+</div>
+</div>
+
+<div id="rejectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="rejectTitle" style="color:#dc2626">Reject Prescription</h2>
+<button data-close-modal="rejectModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<label class="text-xs font-bold text-slate-500 uppercase">Reason</label>
+<select id="rejectReason" class="input-field">
+<option value="Out of Stock">Out of Stock</option>
+<option value="Wrong Drug Prescribed">Wrong Drug Prescribed</option>
+<option value="Patient Left / Didn't Pay">Patient Left / Didn't Pay</option>
+<option value="Prescriber Error">Prescriber Error</option>
+</select>
+<button id="btnConfirmReject" class="btn btn-danger mt-2">Confirm Reject</button>
+</div>
+</div>
+<div id="receiptModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+<div class="modal-content" style="background:transparent;padding:0;box-shadow:none;max-width:400px">
+<div id="receiptContainer">
+<img src="stamp.png" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;opacity:.15;pointer-events:none;z-index:1" loading="lazy">
+<div class="receipt-header"><img src="logo.png" alt="Logo" loading="lazy"><div><h2 id="receiptTitle">GUNDO MESKEL HEALTH S.C.</h2><p>Official Pharmacy Receipt</p></div></div>
+<div class="receipt-body">
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;font-weight:bold">
+<span>Date: <span id="rcptDate"></span></span>
+<span><span id="rcptRxNo"></span></span>
+</div>
+<div style="font-size:14px;margin-bottom:5px;font-weight:bold">Patient: <span id="rcptPatient"></span></div>
+<div style="font-size:14px;margin-bottom:5px;font-weight:bold">Age: <span id="rcptAge"></span></div>
+<div style="font-size:14px;margin-bottom:5px;font-weight:bold">Sex: <span id="rcptSex"></span></div>
+<div style="font-size:14px;margin-bottom:15px;font-weight:bold">Dx: <span id="rcptDiagnosis"></span></div>
+<table class="receipt-table">
+<thead><tr><th>ITEM (QTY)</th><th style="text-align:right">PRICE</th></tr></thead>
+<tbody id="rcptItems"></tbody>
+</table>
+<div class="receipt-total">Total: <span id="rcptTotal"></span> ETB</div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:10px; border-top:1px dashed #ccc;">
+<div id="qrcode" style="width:80px; height:80px; flex-shrink:0;"></div>
+<div class="receipt-footer" style="flex:1; padding-left:15px;">
+Thank you for choosing Gundo Meskel Health S.C.<br>
+Generated by KARL D-SHOP
+</div>
+</div>
+</div>
+</div>
+<div id="receiptButtons" class="flex gap-2 mt-4 no-print hidden">
+<button id="btnPrintReceipt" class="btn btn-primary" style="flex:1">🖨️ Print</button>
+<button id="btnDownloadReceipt" class="btn btn-success" style="flex:1">⬇️ Download</button>
+<button data-close-modal="receiptModal" class="btn" style="flex:1;background:#64748b;color:#fff">Close</button>
+</div>
+</div>
+</div>
+
+<div id="addDrugModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalDrugTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" style="color:#0f766e" id="modalDrugTitle">Add Drug</h2>
+<button data-close-modal="addDrugModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<input type="hidden" id="editDrugId">
+<label class="text-xs font-bold text-slate-500 uppercase">Name</label>
+<input type="text" id="newDrugName" class="input-field" placeholder="e.g. Amoxicillin" maxlength="100">
+<div class="flex gap-2">
+<div style="width:100%"><label class="text-xs font-bold text-slate-500 uppercase">Form</label>
+<select id="newDrugUnit" class="input-field">
+<option value="Tablet">Tablet</option><option value="Capsule">Capsule</option><option value="Pessary">Pessary</option>
+<option value="Lozenge">Lozenge</option><option value="Suppository">Suppository</option><option value="Bottle">Bottle</option>
+<option value="Oral Drops">Oral Drops</option><option value="Powder for Suspension">Powder for Suspension</option>
+<option value="Vial">Vial</option><option value="Ampoule">Ampoule</option><option value="Infusion Bag">Infusion Bag</option>
+<option value="Tube">Tube</option><option value="Jar">Jar</option><option value="Lotion">Lotion</option>
+<option value="Gel">Gel</option><option value="Patch">Patch</option><option value="Inhaler">Inhaler</option>
+<option value="Nebule">Nebule</option><option value="Eye/Ear Drops">Eye/Ear Drops</option><option value="Sachet">Sachet</option>
+<option value="Supply">Supply</option>
+</select>
+</div>
+</div>
+<div class="flex gap-2" id="strengthFieldsWrapper">
+<div style="width:50%"><label class="text-xs font-bold text-slate-500 uppercase">Strength</label><input type="text" id="newDrugStrength" class="input-field" placeholder="e.g. 500 or 250"></div>
+<div style="width:50%"><label class="text-xs font-bold text-slate-500 uppercase">Strength Unit</label>
+<select id="newDrugStrengthUnit" class="input-field"><option value="mg">mg</option><option value="g">g</option><option value="ml">ml</option><option value="%">%</option></select>
+</div>
+</div>
+<div class="flex gap-2">
+<div style="width:50%"><label class="text-xs font-bold text-slate-500 uppercase">Sell Price (ETB)</label><input type="number" id="newDrugPrice" class="input-field" placeholder="e.g. 5.55" step="0.01" min="0.01"></div>
+<div style="width:50%"><label class="text-xs font-bold text-slate-500 uppercase">Buy Price (ETB)</label><input type="number" id="newDrugPurchasePrice" class="input-field" placeholder="e.g. 3.50" step="0.01" min="0"></div>
+</div>
+
+<label class="text-xs font-bold text-slate-500 uppercase">Max Stock</label>
+<input type="number" id="newDrugMaxStock" class="input-field" placeholder="e.g. 1000" min="1">
+
+<label class="text-xs font-bold text-slate-500 uppercase">Expiry Date</label>
+<input type="date" id="newDrugExpiry" class="input-field">
+<button id="btnSaveDrug" class="btn btn-success mt-4 text-lg">Save</button>
+</div>
+</div>
+
+<div id="setExpiryModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="setExpiryTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="setExpiryTitle" style="color:#0f766e">Fix Expiry Date</h2>
+<button data-close-modal="setExpiryModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p id="setExpiryDrugName" class="mb-2 font-bold text-sm"></p>
+<p id="setExpiryCurrentDate" class="mb-4 text-xs" style="color:var(--text-muted)"></p>
+<input type="hidden" id="setExpiryDrugId">
+<label class="text-xs font-bold text-slate-500 uppercase">New Expiry Date</label>
+<input type="date" id="setExpiryDateInput" class="input-field">
+<div id="setExpiryWarning" class="hidden" style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:8px 12px;border-radius:8px;font-size:12px;margin-top:8px;"></div>
+<button id="btnConfirmSetExpiry" class="btn btn-success mt-4">Save Expiry</button>
+</div>
+</div>
+
+<div id="restockModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="restockTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="restockTitle" style="color:#0f766e">Restock Drug (adds to Store)</h2>
+<button data-close-modal="restockModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p id="restockDrugName" class="mb-2 font-bold text-sm"></p>
+<p id="restockCurrentStock" class="mb-4 text-xs" style="color:var(--text-muted)"></p>
+<input type="hidden" id="restockDrugId">
+<label class="text-xs font-bold text-slate-500 uppercase">Quantity to Add</label>
+<input type="number" id="restockQty" class="input-field" placeholder="e.g. 100" min="1">
+<label class="text-xs font-bold text-slate-500 uppercase">Buy Price / Unit (ETB)</label>
+<input type="number" id="restockBuyPrice" class="input-field" placeholder="e.g. 3.50" step="0.01" min="0">
+<label class="text-xs font-bold text-slate-500 uppercase">Sell Price / Unit (ETB)</label>
+<input type="number" id="restockSellPrice" class="input-field" placeholder="e.g. 5.55" step="0.01" min="0.01">
+<label class="text-xs font-bold text-slate-500 uppercase">Expiry Date</label>
+<input type="date" id="restockExpiry" class="input-field">
+<button id="btnConfirmRestock" class="btn btn-success mt-2">Add to Stock</button>
+</div>
+</div>
+
+<div id="adjustStockModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adjustStockTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="adjustStockTitle" style="color:#0f766e">Adjust Stock</h2>
+<button data-close-modal="adjustStockModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p id="adjustDrugName" class="mb-2 font-bold text-sm"></p>
+<p id="adjustCurrentStock" class="mb-4 text-xs" style="color:var(--text-muted)"></p>
+<input type="hidden" id="adjustDrugId">
+<label class="text-xs font-bold text-slate-500 uppercase">Location</label>
+<select id="adjustLocation" class="input-field">
+<option value="store">Store</option>
+<option value="dispensary">Dispensary</option>
+</select>
+<label class="text-xs font-bold text-slate-500 uppercase">New Stock Quantity</label>
+<input type="number" id="adjustNewQty" class="input-field" placeholder="e.g. 250" min="0">
+<label class="text-xs font-bold text-slate-500 uppercase">Reason (required, min 3 chars)</label>
+<textarea id="adjustReason" class="input-field" placeholder="e.g. Physical inventory count"></textarea>
+<button id="btnConfirmAdjust" class="btn btn-warning mt-2">Adjust Stock</button>
+</div>
+</div>
+
+<div id="purchaseListModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="purchaseListTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="purchaseListTitle" style="color:#0f766e">📋 Purchase List</h2>
+<button data-close-modal="purchaseListModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-4" style="color:var(--text-muted)">Drugs that need restocking. Click "Load into Calculator" to pre-fill the Purchase Calculator.</p>
+<div id="purchaseListBody" class="text-sm"></div>
+<button id="btnLoadPurchaseIntoCalc" class="btn btn-primary mt-4 hidden" style="background:#10b981">🧮 Load into Calculator</button>
+</div>
+</div>
+
+<div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+<div class="modal-content admin-modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="adminModalTitle">🛡️ Admin Management</h2>
+<button data-close-modal="adminModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#fff">&times;</button>
+</div>
+<input type="text" id="adminSearch" class="search-bar" placeholder="🔍 Search staff by name...">
+<h3 class="admin-section-title">Current Admins</h3>
+<div id="currentAdminsList" class="mb-6 max-h-40 overflow-y-auto"></div>
+<h3 class="admin-section-title">Add New Admin</h3>
+<div id="potentialAdminsList" class="max-h-40 overflow-y-auto"></div>
+</div>
+</div>
+
+<div id="auditModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
+<div class="modal-content audit-modal-content">
+<div class="flex justify-between items-center mb-2">
+<h2 id="auditTitle">📊 Audit</h2>
+<button data-close-modal="auditModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#fff">&times;</button>
+</div>
+<div id="auditPeriodLabel" class="audit-period-label"></div>
+<div class="audit-stat-grid">
+<div class="audit-stat-card revenue"><div class="audit-stat-label">Revenue</div><div class="audit-stat-value" id="auditRevenue">0</div></div>
+<div class="audit-stat-card cost"><div class="audit-stat-label">Cost</div><div class="audit-stat-value" id="auditCost">0</div></div>
+<div class="audit-stat-card profit"><div class="audit-stat-label">Profit</div><div class="audit-stat-value" id="auditProfit">0</div></div>
+<div class="audit-stat-card count"><div class="audit-stat-label">RX Count</div><div class="audit-stat-value" id="auditCount">0</div></div>
+</div>
+<div class="audit-stat-grid">
+<div class="audit-stat-card profit"><div class="audit-stat-label">Bulk Revenue</div><div class="audit-stat-value" id="auditBulkRevenue">0</div></div>
+<div class="audit-stat-card count"><div class="audit-stat-label">Bulk Count</div><div class="audit-stat-value" id="auditBulkCount">0</div></div>
+</div>
+<div class="audit-breakdown-title">Drug Breakdown</div>
+<div class="audit-table-wrapper">
+<table class="audit-table">
+<thead><tr><th>Drug</th><th>Qty</th><th>Cost</th><th>Revenue</th><th>Profit</th></tr></thead>
+<tbody id="auditTableBody"></tbody>
+</table>
+</div>
+<p class="text-xs mt-2" style="color:rgba(255,255,255,.85)">⚠️ Cost figures use price at prescription time (approximate).</p>
+<button id="btnViewAdjustments" class="btn btn-warning mt-4 mb-2" style="font-size:14px; background:#d97706; border:none;">⚙️ View Stock Adjustments</button>
+<button id="btnExportAuditCSV" class="btn btn-success mt-4" style="font-size:14px">⬇️ Export as CSV</button>
+</div>
+</div>
+
+<div id="approveRoleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="approveRoleTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="approveRoleTitle" style="color:#0f766e">Approve Staff</h2>
+<button data-close-modal="approveRoleModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-sm mb-4" style="color:var(--text-muted)">Approve <strong id="approveStaffName">this user</strong> as which role?</p>
+<button class="btn btn-primary mb-2" data-approve-role="prescriber">🩺 Prescriber</button>
+<button class="btn btn-success" data-approve-role="pharmacist">💊 Pharmacist</button>
+<p id="approveOwnerNote" class="text-xs mt-2" style="color:#b45309; display:none;">⚠️ Only an Owner can approve pharmacists. A Prescriber approval can be upgraded later.</p>
+</div>
+</div>
+
+<div id="confirmPhraseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmPhraseTitle">
+<div class="modal-content">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="confirmPhraseTitle" style="color:#dc2626">Confirm Destructive Action</h2>
+<button data-close-modal="confirmPhraseModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-sm mb-4" style="color:var(--text-muted)">Type <strong id="confirmPhraseExpected">DELETE</strong> below to confirm. This action cannot be undone.</p>
+<input type="text" id="confirmPhraseInput" class="input-field" placeholder="Type the phrase here">
+<button id="btnConfirmPhrase" class="btn btn-danger mt-2" disabled>Confirm Delete</button>
+</div>
+</div>
+
+<div id="adjustmentsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adjustmentsTitle">
+<div class="modal-content" style="max-width:800px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="adjustmentsTitle" style="color:#0f766e">Stock Adjustments</h2>
+<button data-close-modal="adjustmentsModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<div class="table-container">
+<table>
+<thead><tr><th>Date</th><th>Drug</th><th>Location</th><th>Old Qty</th><th>New Qty</th><th>Reason</th><th>By</th></tr></thead>
+<tbody id="adjustmentsTableBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+<div class="modal-content" style="max-width:420px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="confirmModalTitle" style="color:#0f766e">Confirm</h2>
+<button type="button" data-close-modal="confirmModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p id="confirmModalMessage" class="text-sm mb-4" style="color:var(--text-main); line-height:1.4;"></p>
+<div class="flex gap-2">
+<button id="btnConfirmModalCancel" type="button" class="btn btn-outline" style="flex:1;">Cancel</button>
+<button id="btnConfirmModalOk" type="button" class="btn btn-primary" style="flex:1;">Confirm</button>
+</div>
+</div>
+</div>
+
+<div id="transferModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
+<div class="modal-content" style="max-width:800px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="transferTitle" style="color:#0f766e">🔄 Transfer Store → Dispensary</h2>
+<button data-close-modal="transferModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-3" style="color:var(--text-muted)">Enter the quantity to move from Store to Dispensary for each drug. Leave 0 to skip.</p>
+<input type="text" id="transferSearch" class="search-bar" placeholder="🔍 Search drugs...">
+<div class="flex gap-2 mb-3">
+<button type="button" id="btnTransferFillLow" class="btn btn-outline btn-sm" style="background:#fef3c7">Fill low-dispensary</button>
+<button type="button" id="btnTransferClear" class="btn btn-outline btn-sm">Clear all</button>
+</div>
+<div id="transferList" style="max-height:50vh;overflow-y:auto;"></div>
+<button id="btnConfirmTransfer" class="btn btn-success mt-4">Transfer</button>
+</div>
+</div>
+
+<div id="transferRequestsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="transferRequestsTitle">
+<div class="modal-content" style="max-width:800px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="transferRequestsTitle" style="color:#0f766e">📤 Transfer Requests</h2>
+<button data-close-modal="transferRequestsModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-3" style="color:var(--text-muted)">Pending requests from the pharmacist. Approve to move stock from Store → Dispensary.</p>
+<div id="transferRequestsList" style="max-height:60vh;overflow-y:auto;"></div>
+</div>
+</div>
+
+<div id="bulkSaleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkSaleTitle">
+<div class="modal-content" style="max-width:800px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="bulkSaleTitle" style="color:#7c3aed">💼 Bulk Sale</h2>
+<button data-close-modal="bulkSaleModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<label class="text-xs font-bold text-slate-500 uppercase">Buyer Name (optional)</label>
+<input type="text" id="bulkBuyerName" class="input-field" placeholder="e.g. City Clinic" maxlength="100">
+<label class="text-xs font-bold text-slate-500 uppercase">Buyer Contact (optional)</label>
+<input type="text" id="bulkBuyerContact" class="input-field" placeholder="e.g. 0911-123456" maxlength="100">
+<label class="text-xs font-bold text-slate-500 uppercase">Add Drug to Sale</label>
+<div style="position:relative">
+<input type="text" id="bulkDrugSearch" class="input-field" placeholder="Search drug by name..." autocomplete="off">
+<div id="bulkDrugDropdown" class="autocomplete-dropdown hidden"></div>
+</div>
+<div id="bulkSaleItemsContainer" class="mt-4"></div>
+<div id="bulkSaleTotal" class="text-xl font-bold mt-4" style="color:#7c3aed;text-align:right">Total: 0 ETB</div>
+<button id="btnConfirmBulkSale" class="btn btn-success mt-4" style="background:#7c3aed">Complete Sale</button>
+</div>
+</div>
+
+<div id="bulkReceiptModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkReceiptTitle">
+<div class="modal-content" style="background:transparent;padding:0;box-shadow:none;max-width:400px">
+<div id="bulkReceiptContainer">
+<div class="receipt-header"><img src="logo.png" alt="Logo" loading="lazy"><div><h2 id="bulkReceiptTitle">GUNDO MESKEL HEALTH S.C.</h2><p>Bulk Sale Receipt</p></div></div>
+<div class="receipt-body">
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;font-weight:bold">
+<span>Date: <span id="bulkRcptDate"></span></span>
+<span><span id="bulkRcptSaleNo"></span></span>
+</div>
+<div style="font-size:14px;margin-bottom:5px;font-weight:bold">Buyer: <span id="bulkRcptBuyer"></span></div>
+<div style="font-size:14px;margin-bottom:5px;font-weight:bold">Contact: <span id="bulkRcptContact"></span></div>
+<table class="receipt-table">
+<thead><tr><th>ITEM (QTY)</th><th style="text-align:right">PRICE</th></tr></thead>
+<tbody id="bulkRcptItems"></tbody>
+</table>
+<div class="receipt-total">Total: <span id="bulkRcptTotal"></span> ETB</div>
+<div style="text-align:left;font-size:11px;color:#777;margin-top:15px;font-family:'Segoe UI',sans-serif">
+Generated by KARL D-SHOP
+</div>
+</div>
+</div>
+<div id="bulkReceiptButtons" class="flex gap-2 mt-4 no-print">
+<button id="btnPrintBulkReceipt" class="btn btn-primary" style="flex:1">🖨️ Print</button>
+<button data-close-modal="bulkReceiptModal" class="btn" style="flex:1;background:#64748b;color:#fff">Close</button>
+</div>
+</div>
+</div>
+
+<div id="purchaseCalculatorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+<div class="modal-content" style="max-width:900px;">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-bold text-xl" id="calcTitle" style="color:#059669">🧮 Purchase Calculator</h2>
+<button data-close-modal="purchaseCalculatorModal" aria-label="Close" style="background:none;border:none;font-size:28px;cursor:pointer;color:#dc2626">&times;</button>
+</div>
+<p class="text-xs mb-3" style="color:var(--text-muted)">Plan a purchase from a supplier. Enter drug, unit, cost, qty — the total auto-calculates. Click "Restock" to add the catalog lines to Store.</p>
+<div id="calcLinesContainer" class="mb-4"></div>
+<button type="button" id="btnCalcAddLine" class="btn btn-primary btn-sm" style="background:#10b981;margin-bottom:10px">+ Add Line</button>
+<div id="calcGrandTotal" class="text-xl font-bold" style="color:#059669;text-align:right;margin-bottom:12px">Grand Total: 0 ETB</div>
+<button id="btnCalcRestock" class="btn btn-success">Restock Catalog Items</button>
+</div>
+</div>
+
+<div id="refreshClickCatcher"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
