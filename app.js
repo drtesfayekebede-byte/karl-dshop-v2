@@ -37,19 +37,19 @@ try {
             autoRefreshToken: true,
             detectSessionInUrl: false
         },
-global: {
-    headers: {
-        'x-client-info': 'karl-dshop-web/1.0',
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
-    },
-    fetch: (url, options = {}) => {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
-        return fetch(url, { ...options, signal: controller.signal })
-            .finally(() => clearTimeout(timeoutId));
-    }
-}
+        global: {
+            headers: {
+                'x-client-info': 'karl-dshop-web/1.0',
+                'apikey': SUPABASE_ANON_KEY,
+                'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+            },
+            fetch: (url, options = {}) => {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 25000);
+                return fetch(url, { ...options, signal: controller.signal })
+                    .finally(() => clearTimeout(timeoutId));
+            }
+        }
     });
 } catch (e) {
     console.error('[boot] Supabase init failed:', e);
