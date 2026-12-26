@@ -2,19 +2,13 @@
   "name": "KARL D-SHOP",
   "short_name": "KARL D-SHOP",
   "description": "Gundo Meskel Health S.C Prescription System",
-  "lang": "en",
-  "dir": "ltr",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#ccfbf1",
-  "theme_color": "#0d9488",
-  "categories": [
-    "medical",
-    "productivity"
-  ],
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "logo-192.png",
@@ -33,6 +27,15 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "KARL D-SHOP Dashboard"
     }
   ]
 }
