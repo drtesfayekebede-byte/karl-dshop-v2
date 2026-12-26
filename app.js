@@ -1,8 +1,3 @@
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 1 of 8)
-   Header, Supabase init, globals, constants, ERROR_MAP, utilities, auth.
-   ===================================================================== */
-
 const SUPABASE_URL = 'https://mhuexfddmdsmrnwjymqh.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1odWV4ZmRkbWRzbXJud2p5bXFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzcwODQsImV4cCI6MjEwODE1MzA4NH0.NT7Jx9d2X6zfxKkJNUV7hNuHzZiS_Pan4XOPoQbSip8';
 
@@ -197,10 +192,8 @@ let roleSwitchSeq = 0;
 let prescriberRetryTimer = null;
 let _isSigningOut = false;
 let authActionInProgress = false;
-
 let _suppressPopState = false;
 
-/* New: 4-tab shell + transfer + calculator state */
 let currentOwnerTab = 'store';
 let currentStoreSubtab = 'transfer';
 let currentDispSubtab = 'request';
@@ -268,7 +261,6 @@ const ERROR_MAP = {
     'INVALID_EXPIRY': 'Invalid expiry date (must be within 2000-2100).',
     'INVALID_QTY_COMPUTE': 'Could not compute quantity from dose. Check dose and drug strength.',
     'NOT_AUTHORIZED_ROLE_CHANGE': 'Only the Owner can change roles or admin flags.',
-    /* new codes from transfer / bulk sale / dispensary sale RPCs */
     'TRANSFER_NOT_FOUND': 'Transfer request not found.',
     'TRANSFER_ALREADY_PROCESSED': 'This transfer was already processed.',
     'INSUFFICIENT_STORE': 'Not enough stock in Store.',
@@ -373,7 +365,6 @@ function canPromoteAdmins() { return isOwner(); }
 function canSeeAudit() { return isOwner() || isFullAdmin() || isHalfAdmin(); }
 function canHideRecent() { return isOwner() || isFullAdmin() || isPharmacist(); }
 function canDispense() { return isOwner() || isFullAdmin() || isPharmacist(); }
-/* New permission helpers for the 4-tab shell */
 function canUseOwnerTabs() { return isOwner() || isFullAdmin(); }
 function canUseAuditTab() { return canSeeAudit(); }
 function canRequestTransfer() { return isPharmacist() || isOwner() || isFullAdmin(); }
@@ -1103,19 +1094,6 @@ function stopSessionPolling() {
         sessionCheckInterval = null;
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 2 of 8)
-   Idle timer, submitPrescription, downloadReceipt, rxAge/isProblemDrug/staleAge,
-   getStaffNames, fetchQueue, loadRecentlyDispensed, renderRXList,
-   storePendingSubmission, retryPendingSubmissions, rejectStaff,
-   openConfirmPhraseModal/executeConfirmPhrase, handleClearHistory,
-   cleanupChannels, popstate, switchRole, waitForRoleDashboard,
-   hideAllDashboards, buildDrawerMenu, toggleSystemLock, _doToggleSystemLock,
-   saveAppName, openAlertsModal, openAlertsModalForce, updateBadge,
-   saveProfile, savePassword.
-   ===================================================================== */
-
 function resetIdleTimer() {
     clearTimeout(idleTimer);
     if (!currentUser) return;
@@ -1161,7 +1139,6 @@ async function submitPrescription() {
         if (pDiag.length > 50) return showToast('Diagnosis too long.', 'error');
         if (currentPrescriptionItems.length === 0) return showToast('Add at least one drug.', 'error');
 
-        /* Stock pre-check against DISPENSARY stock (the location prescribers reserve from) */
         const drugIds = currentPrescriptionItems.map(i => i.drug_id);
         const { data: fresh, error: freshErr } = await db.from('drugs').select('id, dispensary_qty, name').in('id', drugIds);
         if (!freshErr && fresh) {
@@ -1281,7 +1258,6 @@ function rxAge(createdAt) {
     const h = (Date.now() - new Date(createdAt).getTime()) / 3600000;
     return { hours: h, bucket: h >= 24 ? 'stale' : h >= 12 ? 'aging' : 'fresh' };
 }
-/* isProblemDrug now combines both stock locations (no stock_qty exists any more) */
 function isProblemDrug(d) {
     const totalQty = (d.store_qty || 0) + (d.dispensary_qty || 0);
     const maxLevel = Number(d.max_stock_level || 100);
@@ -1979,17 +1955,6 @@ async function savePassword() {
         resetButton(btn);
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 3 of 8)
-   Prescriber: renderFavorites, quickAddFav, loadFavoritesCache, loadRealFavorites,
-   updateDrugDropdownHighlight, handleDrugSearchKeydown, debouncedSearchDrug,
-   searchDrugs, applySupplyModeUI, selectDrug, updateQuantityContainer, addDrugToRX,
-   loadPrescriberHistory, rxHistoryRowHtml, renderPrescriberHistory, openHistoryModal,
-   renderHistoryModalList, handleDrugSearchInput, toggleHistory, handleHistoryMore,
-   handleHistorySearchInput, initPrescriber, resolveUnitForItem, renderQueue.
-   ===================================================================== */
-
 function renderFavorites() {
     const c = document.getElementById('favoritesContainer');
     if (!c) return;
@@ -2110,7 +2075,6 @@ function searchDrugs(query) {
         return;
     }
 
-    /* Prescriber search uses DISPENSARY stock only (drugs available for prescription) */
     const f = prescriberDrugs.filter(d => d.name.toLowerCase().includes(query.toLowerCase()) && (d.dispensary_qty || 0) > 0);
 
     if (f.length === 0) {
@@ -2513,7 +2477,6 @@ async function initPrescriber() {
     try {
         const stale = !prescriberDrugs.length || (Date.now() - prescriberDrugsCacheTime > DRUGS_CACHE_TTL);
         if (stale) {
-            /* Prescriber fetch: only drugs with DISPENSARY stock */
             const { data } = await db.from('drugs').select('id, name, unit, strength_amount, strength_unit, dispensary_qty, price_per_unit, expiry_date').gt('dispensary_qty', 0).order('name');
             if (mySeq !== roleSwitchSeq) return;
             if (data) {
@@ -2729,17 +2692,6 @@ function renderQueue() {
         });
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 4 of 8)
-   Pharmacist: openDispenseModal, updateDispenseTotalPreview, confirmDispense,
-   _doConfirmDispense, openRejectModal, confirmReject, showReceiptAfterDispense,
-   renderReceipt, printReceipt, renderRecentlyDispensed, toggleRecentDispensed,
-   hideRecentRx, reprintReceipt, handleQueueSearchInput, handleRecentMore,
-   recomputeBadge, loadPrescriberUnacknowledged, openPrescriberAckModal,
-   markPrescriptionsAcknowledged, initPharmacist, refreshPharmacistData, filterQueue.
-   ===================================================================== */
-
 async function openDispenseModal(rxId) {
     if (appSettings.system_locked) return showToast('System is locked.', 'error');
     if (isProcessing) return showToast('Please wait...', 'error');
@@ -3535,21 +3487,6 @@ function filterQueue(q) {
         updateBadge(allPendingQueue.length);
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 5 of 8)
-   Owner data & inventory/staff: fetchOwnerData, clearAllCardActive,
-   handleDashboardAction, openPendingRxModal, goToPharmacistView,
-   countAllRows, checkStorageWarning, stockTier, expiryTier, toggleInvTab,
-   renderOwnerInventory, handleInventoryMore, closeActionMenu,
-   openDrugActionMenu, openSetExpiryModal, openRestockModal,
-   confirmSetExpiry, confirmRestock, _doConfirmRestock, openAdjustStockModal,
-   confirmAdjustStock, openAddDrugModal, newDrugUnit change listener, editDrug,
-   saveNewDrug, setStockToZero, _doSetStockToZero, openPurchaseList,
-   downloadPurchaseListCSV, renderStaffTable, approveStaff, doApproveStaff,
-   toggleBlockStaff, _doToggleBlockStaff, archiveStaff.
-   ===================================================================== */
-
 async function fetchOwnerData(options) {
     const showLoader = options && options.showLoader === true;
 
@@ -3605,7 +3542,6 @@ async function fetchOwnerData(options) {
             cacheSet('cached_inventory', ownerInventoryAll);
             ownerDrugsCacheTime = now;
             inventoryCacheTime = now;
-            /* Re-render all inventory-dependent views */
             renderOwnerInventory();
             renderDispensaryInventory();
             populateDirectTransferSelect();
@@ -3764,7 +3700,6 @@ async function checkStorageWarning() {
     }
 }
 
-/* Stock tiers: location-aware (store or dispensary) */
 function stockTier(d, location = 'store') {
     const qty = location === 'dispensary' ? (d.dispensary_qty || 0) : (d.store_qty || 0);
     const max = Number(d.max_stock_level || 100);
@@ -4374,7 +4309,6 @@ async function saveNewDrug() {
         expiry_date: expiry
     };
 
-    /* New drugs start with stock in STORE only (dispensary stays 0 until transferred) */
     if (isNew) {
         payload.store_qty = max;
         payload.dispensary_qty = 0;
@@ -4494,7 +4428,6 @@ async function openPurchaseList() {
         });
 
         const today0 = new Date(); today0.setHours(0, 0, 0, 0);
-        /* Purchase list is for STORE stock (restock need) */
         const list2 = ownerInventoryAll
             .filter(d => !d.expiry_date || new Date(d.expiry_date) >= today0)
             .map(d => ({
@@ -4703,18 +4636,6 @@ async function archiveStaff(targetId) {
         }
     });
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 6 of 8)
-   Admin mgmt, audit, export, realtime: refreshAdminLists, openAdminModal,
-   renderAdminList, demoteOwner, promoteAdmin, removeAdmin, promoteToOwner,
-   periodRange, auditCache, openAuditModal, renderAuditData,
-   openAdjustmentsModal, exportAuditCSV, fetchAllPaginated,
-   fetchItemsForPrescriptions, handleExportAll, btnAckClose +
-   [data-close-modal="prescriberAckModal"] listeners, applyOwnerStats,
-   refreshCurrentRole, refreshOwnerStatsOnly, startOwnerRealtime.
-   ===================================================================== */
-
 async function refreshAdminLists() {
     document.getElementById('adminSearch').value = '';
     showSkeleton(document.getElementById('currentAdminsList'), 'rows', 3);
@@ -5253,8 +5174,6 @@ document.addEventListener('click', async (e) => {
     }
 });
 
-/* Kept as a no-op stub (owner stat cards removed from the shell).
-   Values are stored in currentOwnerStats for any future use. */
 function applyOwnerStats(stats) {
     currentOwnerStats = stats;
 }
@@ -5401,18 +5320,6 @@ async function startOwnerRealtime() {
         console.warn('[startOwnerRealtime] error:', e);
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 7 of 8)
-   New 4-tab shell features:
-   - Tabs & sub-tabs with Half-Admin hiding
-   - Store tab: pending transfers batch, direct transfer, cost cards
-   - Dispensary tab: request transfer rows, inventory, cost cards
-   - Calculator tab: pull-selected, grand totals, write-backs
-   - Audit tab: transfers, adjustments, restocks, exports
-   ===================================================================== */
-
-/* ---------- Tab & sub-tab control ---------- */
 function applyOwnerTabGating() {
     const bar = document.getElementById('ownerTabBar');
     if (!bar) return;
@@ -5479,7 +5386,6 @@ function activateDispSubtab(sub) {
     if (sub === 'retail' || sub === 'buycost') updateDispCostCards();
 }
 
-/* ---------- Store cost cards ---------- */
 function updateStoreCostCards() {
     const retail = ownerInventoryAll.reduce((s, d) => s + ((d.store_qty || 0) * (Number(d.price_per_unit) || 0)), 0);
     const buy = ownerInventoryAll.reduce((s, d) => s + ((d.store_qty || 0) * (Number(d.purchase_price) || 0)), 0);
@@ -5490,7 +5396,6 @@ function updateStoreCostCards() {
     applyAutoShrink();
 }
 
-/* ---------- Dispensary cost cards ---------- */
 function updateDispCostCards() {
     const retail = ownerInventoryAll.reduce((s, d) => s + ((d.dispensary_qty || 0) * (Number(d.price_per_unit) || 0)), 0);
     const buy = ownerInventoryAll.reduce((s, d) => s + ((d.dispensary_qty || 0) * (Number(d.purchase_price) || 0)), 0);
@@ -5501,7 +5406,6 @@ function updateDispCostCards() {
     applyAutoShrink();
 }
 
-/* ---------- Dispensary inventory table ---------- */
 function renderDispensaryInventory() {
     const tbody = document.getElementById('dispensaryTableBody');
     if (!tbody) return;
@@ -5546,7 +5450,6 @@ function renderDispensaryInventory() {
     updateDispCostCards();
 }
 
-/* ---------- Direct transfer dropdown ---------- */
 function populateDirectTransferSelect() {
     const sel = document.getElementById('directTransferDrug');
     if (!sel) return;
@@ -5558,7 +5461,6 @@ function populateDirectTransferSelect() {
     sel.innerHTML = opts.join('');
 }
 
-/* ---------- Pending transfers (Store tab) ---------- */
 async function loadPendingTransfers() {
     const list = document.getElementById('pendingTransfersList');
     if (!list) return;
@@ -5594,7 +5496,6 @@ function renderPendingTransfers() {
         return;
     }
 
-    /* Group rows by request batch: same requested_by + reason + created_at within 2s */
     const groups = [];
     const used = new Set();
     pendingTransfersAll.forEach(t => {
@@ -5709,7 +5610,6 @@ async function directTransfer() {
     }
 }
 
-/* ---------- Dispensary request-transfer rows ---------- */
 function ensureRequestRows() {
     const c = document.getElementById('requestTransferRows');
     if (c && c.children.length === 0) addRequestRow();
@@ -5778,7 +5678,6 @@ async function submitTransferRequest() {
     }
 }
 
-/* ---------- Calculator tab ---------- */
 function renderCalcPicker() {
     const list = document.getElementById('calcPickerList');
     if (!list) return;
@@ -6025,7 +5924,6 @@ async function calcManualDispSale() {
     });
 }
 
-/* ---------- Audit tab sections ---------- */
 async function loadAuditSections() {
     loadAuditTransfers();
     loadAuditAdjustments();
@@ -6152,14 +6050,6 @@ async function loadAuditExports() {
         el.innerHTML = '<p class="text-xs text-slate-400">Could not load events.</p>';
     }
 }
-
-/* =====================================================================
-   KARL D-SHOP — app.js  (Part 8 of 8)
-   Event wiring, DOMContentLoaded bootstrap, auth state change.
-   Concatenate after Parts 1–7 to form the complete app.js.
-   ===================================================================== */
-
-/* ---------- Global click delegation ---------- */
 document.addEventListener('click', (e) => {
     const closeBtn = e.target.closest('[data-close-modal]');
     if (closeBtn) {
@@ -6218,7 +6108,6 @@ document.addEventListener('click', (e) => {
         return;
     }
 
-    /* Owner 4-tab shell */
     const tabBtn = e.target.closest('#ownerTabBar .tab-btn');
     if (tabBtn) { activateOwnerTab(tabBtn.dataset.tab); return; }
 
@@ -6228,19 +6117,16 @@ document.addEventListener('click', (e) => {
     const dispSub = e.target.closest('#dispSubtabBar .subtab-btn');
     if (dispSub) { activateDispSubtab(dispSub.dataset.subtab); return; }
 
-    /* Store: transfer batch actions */
     if (e.target.closest('#btnApproveAllTransfers')) { approveTransfers(pendingTransfersAll.map(t => t.id)); return; }
     if (e.target.closest('#btnRejectAllTransfers')) { rejectTransfers(pendingTransfersAll.map(t => t.id)); return; }
     if (e.target.closest('#btnApproveSelectedTransfers')) { approveTransfers([...selectedTransferIds]); return; }
     if (e.target.closest('#btnRejectSelectedTransfers')) { rejectTransfers([...selectedTransferIds]); return; }
     if (e.target.closest('#btnDirectTransfer')) { directTransfer(); return; }
 
-    /* Dispensary: request rows */
     if (e.target.closest('#btnAddRequestRow')) { addRequestRow(); return; }
     if (e.target.closest('#btnSubmitTransferRequest')) { submitTransferRequest(); return; }
     if (e.target.closest('#btnRequestTransfer')) { activateDispSubtab('request'); return; }
 
-    /* Calculator */
     if (e.target.closest('#btnCalcAddRow')) { addManualCalcRow(); return; }
     if (e.target.closest('#btnCalcRestockStore')) { calcRestockStore(); return; }
     if (e.target.closest('#btnCalcTransfer')) { calcTransfer(); return; }
@@ -6249,11 +6135,9 @@ document.addEventListener('click', (e) => {
     if (e.target.closest('#btnCalcDispSale')) { calcManualDispSale(); return; }
     if (e.target.closest('#btnConfirmCalcBulkSale')) { confirmCalcBulkSale(); return; }
 
-    /* Audit tab */
     if (e.target.closest('#btnAuditPeriodPick')) { openAuditModal('today'); return; }
 });
 
-/* ---------- Global keydown ---------- */
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         const openModal = document.querySelector('.modal.active');
@@ -6284,7 +6168,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-/* ---------- Focus management ---------- */
 let _lastFocusedBeforeModal = null;
 document.addEventListener('click', (e) => {
     const opener = e.target.closest('[data-close-modal]');
@@ -6312,7 +6195,6 @@ document.addEventListener('click', (e) => {
     }
 });
 
-/* ---------- Input delegation ---------- */
 let _invSearchTimer = null;
 document.addEventListener('input', (e) => {
     if (e.target.id === 'adminSearch') {
@@ -6338,7 +6220,6 @@ document.addEventListener('input', (e) => {
     }
 });
 
-/* ---------- Change delegation ---------- */
 document.addEventListener('change', (e) => {
     if (e.target.id === 'calcSource') {
         renderCalcPicker();
@@ -6356,7 +6237,6 @@ document.addEventListener('change', (e) => {
     }
 });
 
-/* ---------- Online / offline ---------- */
 let _onlineRefreshTimer = null;
 window.addEventListener('online', () => {
     updateLiveDot('connected');
@@ -6435,7 +6315,6 @@ document.addEventListener('visibilitychange', () => {
     else if (currentViewRole === 'prescriber') { recomputeBadge(); }
 });
 
-/* ---------- Service worker update flow ---------- */
 if ('serviceWorker' in navigator) {
     let _reloadingForUpdate = false;
 
@@ -6482,7 +6361,6 @@ if ('serviceWorker' in navigator) {
     });
 }
 
-/* ---------- Bootstrap ---------- */
 document.addEventListener('DOMContentLoaded', async () => {
     initMutationChannel();
     startSplashSafetyTimer();
@@ -6655,7 +6533,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                             .catch(() => { hideSplashLoader(); updateLiveDot('offline'); });
                     }
                 } else if (cachedProfile.is_admin) {
-                    /* Half Admin — only Audit tab */
                     document.getElementById('ownerDashboard').classList.remove('hidden');
                     currentViewRole = 'admin_view';
                     applyOwnerTabGating();
