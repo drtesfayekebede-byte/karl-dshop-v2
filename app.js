@@ -3,9 +3,8 @@
    Header, Supabase init, globals, constants, ERROR_MAP, utilities, auth.
    ===================================================================== */
 
-const SUPABASE_URL = 'https://mhuexfddmdsmrnwjymqh.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1odWV4ZmRkbWRzbXJud2p5bXFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzcwODQsImV4cCI6MjEwODE1MzA4NH0.NT7Jx9d2X6zfxKkJNUV7hNuHzZiS_Pan4XOPoQbSip8';
-
+const SUPABASE_URL = 'https://fsnbpjgtvwrknjtsicie.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzbmJwamd0dndya25qdHNpY2llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNDU0MDUsImV4cCI6MjExMzYyMTQwNX0.9JggVedZJRrewHxUD_kJMsIwlFzTq2klnX15hJPF_zc';
 async function cacheSet(key, data) {
     if (window.Capacitor && window.Capacitor.Plugins.Preferences) {
         try { await window.Capacitor.Plugins.Preferences.set({ key, value: JSON.stringify(data) }); } catch {}
