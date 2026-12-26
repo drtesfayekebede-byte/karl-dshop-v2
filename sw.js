@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'gmh-v67';
+const CACHE_VERSION = 'gmh-v68';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
 const SHELL_URLS = [
