@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'gmh-v2-001';
+const CACHE_VERSION = 'gmh-v51';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
 const SHELL_URLS = [
@@ -9,9 +9,7 @@ const SHELL_URLS = [
     './logo-192.png',
     './logo-512.png',
     './stamp.png',
-    './supabase.min.js',
-    './theme-preload.js',
-    './app.js'
+    './supabase.min.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -56,10 +54,6 @@ self.addEventListener('fetch', (event) => {
     }
 
     if (url.pathname.endsWith('/manifest.json')) {
-        if (url.searchParams.has('probe')) {
-            event.respondWith(fetch(req).catch(() => new Response('', { status: 503 })));
-            return;
-        }
         event.respondWith(cacheFirst(event, req));
         return;
     }
